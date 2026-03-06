@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"graphics","l":"Frame"},{"p":"terminalUtils","l":"Keyboard"},{"p":"os","l":"LinuxOS"},{"p":"utils","l":"MusicPlayer"},{"p":"os","l":"OS"},{"p":"graphics","l":"output"},{"p":"graphics","l":"TerminalImage"},{"p":"utils","l":"Timer"},{"p":"os","l":"UsableOS"}];updateSearchResults();
