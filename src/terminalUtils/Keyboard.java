@@ -22,6 +22,7 @@ public class Keyboard{
      * 
      */
     public Terminal terminal;
+    public int readable;
  
     /**
      * Constructor for the keybinds class
@@ -41,6 +42,7 @@ public class Keyboard{
         }catch(IOException e){
             throw new IOException("Terminal Wouldn't Build");
         }
+        this.readable = '*';
 
     }
 
@@ -58,12 +60,25 @@ public class Keyboard{
 
     /**
      * 
-     * This method listens to the terminal, and returns the unicode as an integer for any chars put inside
-     * @return - the unicode for the chars (can be directly compared to chars like 'w')
+     * This method listens to the terminal, and sets an internal variable to the result, or waits if another thread is after its ass 
      * @throws IOException ~ If shit goes south
      */
-    public int read() throws IOException{
-        return this.terminal.reader().read();
+    public synchronized void read() throws IOException, InterruptedException{
+        this.readable = this.terminal.reader().read();
+        notifyAll();
+    }
+
+    /**
+     * returns the last thing read from the terminal
+     */
+    public int getRead(){
+        return this.readable;
+    }
+
+ 
+    public synchronized void resetRead() throws InterruptedException{
+        this.readable = '*';
+        notifyAll();
     }
 
 }

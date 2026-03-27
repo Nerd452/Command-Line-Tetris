@@ -60,4 +60,8 @@ public class MusicPlayer{
     public void stop(){
         this.clip.stop();
     }
+
+    public boolean playing(){
+        return this.clip.isRunning();
+    }
 }

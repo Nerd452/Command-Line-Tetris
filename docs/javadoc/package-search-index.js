@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"graphics"},{"l":"os"},{"l":"terminalUtils"},{"l":"utils"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"app"},{"l":"gameUtils"},{"l":"graphics"},{"l":"os"},{"l":"terminalUtils"},{"l":"utils"}];updateSearchResults();

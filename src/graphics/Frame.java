@@ -4,13 +4,14 @@ package graphics;
 import static graphics.output.*;
 import os.LinuxOS;
 import os.UsableOS;
+import java.util.ArrayList;
 
 /**
  *The Frame class holds all the information and methods to draw a frame onto the console
  */
 public class Frame{
     
-    private TerminalImage[] images;
+    private ArrayList<TerminalImage> images;
     private LinuxOS UOS;
 
     /**
@@ -22,7 +23,7 @@ public class Frame{
      * constructor for the Frame class
      * @param images ~ an array of TerminalImages
      */
-    public Frame(TerminalImage[] images){
+    public Frame(ArrayList<TerminalImage> images){
         this.images = images;
         this.UOS = new LinuxOS();
         this.OS = new UsableOS<>(UOS);
@@ -33,8 +34,8 @@ public class Frame{
      */
     public void render(){
         this.OS.clear();
-        for (int i = 0; i < images.length; i++){
-            images[i].draw();
+        for (int i = 0; i < images.size(); i++){
+            images.get(i).draw();
             writeln("");
         }
     }
@@ -42,7 +43,7 @@ public class Frame{
     /**
      * sets the frame to a new value, building it for a later rendering
      */
-    public void setFrame(TerminalImage[] images){
+    public void setFrame(ArrayList<TerminalImage> images){
         this.images = images;
     }
 
